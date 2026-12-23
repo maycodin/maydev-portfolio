@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Landscape } from "@/components/Landscape";
-import { Footer, Header, Needed } from "@/components/ui";
-import { draft, person, pharmacy, prevention, projects } from "@/content/site";
+import { Footer, Header } from "@/components/ui";
+import { about, person, pharmacy, prevention, projects } from "@/content/site";
 
 export default function Home() {
   return (
@@ -23,6 +23,16 @@ export default function Home() {
       </div>
 
       <main id="main">
+        <section id="about" className="about">
+          <div className="wrap split">
+            <Image className="photo" src={about.photo.src} alt={about.photo.alt} width={1500} height={1200} sizes="(max-width: 900px) 92vw, 680px" />
+            <div>
+              <h2>{about.heading}</h2>
+              {about.body.map((t) => <p key={t}>{t}</p>)}
+            </div>
+          </div>
+        </section>
+
         <div id="work">
           {projects.map((p) => (
             <section key={p.slug} className={`project ${p.theme}`} aria-labelledby={p.slug}>
@@ -47,32 +57,36 @@ export default function Home() {
             <div>
               <h2>{pharmacy.heading}</h2>
               {pharmacy.body.map((t) => <p key={t}>{t}</p>)}
-              {pharmacy.location ? <p className="meta">{pharmacy.location}</p> : <Needed>Town and region to add</Needed>}
+              <div className="distance">
+                <p><strong>{pharmacy.figure.from}</strong> to <strong>{pharmacy.figure.to}</strong></p>
+                <p>{pharmacy.figure.text}</p>
+              </div>
+              <a className="button plain" href={pharmacy.url}>Visit {pharmacy.name}</a>
+              <p className="meta">{pharmacy.location}</p>
             </div>
-            {pharmacy.photo
-              ? <Image className="photo" src={pharmacy.photo} alt={pharmacy.name} width={1200} height={900} />
-              : draft && <div className="photo-slot"><Needed>Photo of you at {pharmacy.name}</Needed></div>}
+            <Image className="photo" src={pharmacy.photo.src} alt={pharmacy.photo.alt} width={1200} height={1500} sizes="(max-width: 900px) 92vw, 520px" />
           </div>
         </section>
 
         <section id="prevention" className="prevention">
-          <div className="wrap">
-            <h2>{prevention.heading}</h2>
-            <p className="lead">{prevention.body}</p>
-            {person.instagram
-              ? <a className="button" href={person.instagram}>Watch on Instagram</a>
-              : <Needed>Instagram link to add</Needed>}
-            {prevention.posts.length > 0 ? (
-              <ul className="posts">
-                {prevention.posts.map((p) => (
-                  <li key={p.url}><a href={p.url}><Image src={p.image} alt="" width={540} height={675} /><span>{p.title}</span></a></li>
-                ))}
-              </ul>
-            ) : draft && (
-              <ul className="posts">
-                {["First", "Second", "Third"].map((n) => <li key={n} className="post-slot"><Needed>{n} featured post</Needed></li>)}
-              </ul>
-            )}
+          <div className="wrap split">
+            <div>
+              <h2>{prevention.heading}</h2>
+              <p className="lead">{prevention.body}</p>
+              {person.instagram && <a className="button" href={person.instagram}>Follow on Instagram</a>}
+            </div>
+            <a className="reel" href={prevention.reel.url}>
+              <svg viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M286 40a74 74 0 1 0 54 118 62 62 0 0 1-54-118Z" fill="#ffd166" />
+                <g fill="#fff"><circle cx="70" cy="60" r="3" /><circle cx="130" cy="110" r="2" /><circle cx="190" cy="46" r="3" /><circle cx="44" cy="140" r="2" /><circle cx="366" cy="60" r="2" /></g>
+                <path d="M30 170h14v110H30ZM356 214h14v66h-14Z" fill="#8f5635" />
+                <path d="M44 236h312v26H44Z" fill="#b9462a" />
+                <path d="M52 206q0-14 14-14h52q14 0 14 14v30H52Z" fill="#fff" />
+                <circle cx="116" cy="196" r="22" fill="#6b3d26" />
+                <path d="M128 236c6-40 50-52 100-46 60 6 118 14 126 46Z" fill="#3c9a5b" /><path d="M128 236c4-26 22-40 46-45 4 18 0 34-8 45Z" fill="#5fb96c" />
+              </svg>
+              <span><strong>{prevention.reel.title}</strong>{prevention.reel.text}<u>Watch the reel</u></span>
+            </a>
           </div>
         </section>
       </main>

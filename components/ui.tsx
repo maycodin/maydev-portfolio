@@ -11,6 +11,7 @@ export function Header() {
     <header className="nav">
       <Link href="/" className="brand">{person.name}</Link>
       <nav aria-label="Main">
+        <Link href="/#about">About</Link>
         <Link href="/#work">Work</Link>
         <Link href="/#pharmacy">Pharmacy</Link>
         <Link href="/#prevention">Prevention</Link>

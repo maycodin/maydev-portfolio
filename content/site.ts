@@ -13,27 +13,41 @@ export const person = {
   intro:
     "I work on software that gets affordable medicine and donated blood to the people who need them, and I make health content that helps people stay well in the first place.",
   github: "https://github.com/maycodin",
-  instagram: null as string | null, // e.g. "https://www.instagram.com/yourhandle"
-  linkedin: null as string | null,
+  instagram: "https://www.instagram.com/maygrammm" as string | null,
+  linkedin: "https://www.linkedin.com/in/abdulbaasit-mayokun-812643233" as string | null,
   email: null as string | null,
-  portrait: null as string | null, // e.g. "/images/portrait.jpg"
+};
+
+export const about = {
+  heading: "Where medicine and software meet",
+  photo: { src: "/images/abdulbaasit-seated.jpg", alt: "Abdulbaasit Mayokun seated in a wood-panelled lecture hall" },
+  body: [
+    "I am Abdulbaasit, from Nigeria. One side of my work is a pharmacy in a rural community. The other is software for the same kinds of problems the pharmacy sees.",
+    "I help build Bvida, which gets medicine to people before it expires, and BloodLines, which connects hospitals with blood donors. I am a front-end developer on both, working alongside their teams.",
+  ],
 };
 
 export const pharmacy = {
-  name: "Exias Pharmacy",
-  location: null as string | null,
-  photo: null as string | null, // e.g. "/images/pharmacy.jpg"
+  name: "Axias Pharmacy",
+  url: "https://www.axiaspharmacy.com/",
+  location: "Ayetoro, Ogun State, Nigeria",
+  photo: { src: "/images/abdulbaasit-outdoors.jpg", alt: "Abdulbaasit Mayokun outdoors in a navy suit, holding a pair of glasses" },
   heading: "The only pharmacy in its community",
   body: [
-    "I manage Exias Pharmacy, the single pharmacy serving a rural area. When it is the only one, being out of stock or out of date is not a small inconvenience for the people who depend on it.",
-    "That is the view I bring to health technology. The products I work on deal with the same questions a pharmacy faces every day: what is on the shelf, who needs it, and how quickly the two can meet.",
+    "I manage Axias Pharmacy, the single pharmacy serving a rural area. When it is the only one, being out of stock or out of date is not a small inconvenience for the people who depend on it.",
+    "Axias runs a hub and spoke telepharmacy network from Ayetoro. A main pharmacy supports smaller sites with remote consultations and delivery, so medicines and a pharmacist's advice reach places that had neither nearby.",
   ],
+  figure: { from: "40 km", to: "10 km", text: "The average journey to care, before and after, as reported by Axias." },
 };
 
 export const prevention = {
   heading: "Prevention, explained on Instagram",
   body: "Not every health problem has to reach a pharmacy counter. On Instagram I make preventive public health content, so people can act early and look after themselves and their families.",
-  posts: [] as { title: string; url: string; image: string }[],
+  reel: {
+    title: "Sleep is not a luxury",
+    text: "A short reminder to put rest on the same level as work.",
+    url: "https://www.instagram.com/reel/DMGLoGVI2xy/",
+  },
 };
 
 export type Project = {
@@ -49,8 +63,7 @@ export type Project = {
   list: { title: string; text: string }[];
   contribution: string[];
   images: { src: string; alt: string; caption: string }[];
-  code: string;
-  live: string | null;
+  links: { label: string; url: string }[];
 };
 
 export const projects: Project[] = [
@@ -58,40 +71,45 @@ export const projects: Project[] = [
     slug: "bvida",
     name: "Bvida",
     theme: "bvida",
-    years: "2024",
+    years: "2024 to 2026",
     summary:
       "A marketplace where pharmacies sell short-dated medicines at a discount, so good stock reaches patients before it expires.",
     role: "Front-end development",
     problem:
       "Pharmacies lose money when medicine expires on the shelf, while patients nearby go without because the same medicine costs too much.",
     approach:
-      "Bvida connects the two. Pharmacies, wholesalers, hospitals and manufacturers list quality medicines that are close to their expiry date, and patients buy them at much lower prices.",
-    listHeading: "How medicine moves through Bvida",
+      "Bvida connects the two. Pharmacies and suppliers list good medicines that are close to their expiry date, and patients, pharmacies and hospitals buy them for less.",
+    listHeading: "From shelf to patient",
     list: [
-      { title: "Spot it early", text: "Expiry monitoring flags stock that is running short on time." },
-      { title: "List it", text: "The pharmacy or distributor offers it at a reduced price." },
-      { title: "Reach a patient", text: "Someone who needs the medicine buys it for less." },
-      { title: "Waste less", text: "Stock that would have been written off is used, or donated to NGOs." },
+      { title: "List", text: "A seller adds short-dated stock with its price and time to expiry." },
+      { title: "Find", text: "A buyer browses by category and sees the discount and the expiry clearly." },
+      { title: "Check", text: "Medicines that need a prescription are labelled before checkout." },
+      { title: "Order", text: "Prescription orders continue on WhatsApp with the details already filled in." },
     ],
     contribution: [
-      "Started the first web build of the Bvida landing page.",
-      "Contributed to the team's later front-end repository.",
+      "Built the shop, category and cart pages for the first version in 2024.",
+      "Set up the Medusa.js store backend with another developer.",
+      "Added the prescription checkout: clear labels across the shop, and a WhatsApp step with a pre-filled order.",
+      "Added the hospital licence field for sellers, and the indications and dosage type fields for medicines.",
     ],
     images: [
       {
-        src: "/images/bvida-home.jpg",
-        alt: "Bvida home page with a diagram linking distributors, hospitals and pharmacies to patients and NGOs",
-        caption: "The Bvida home page, mapping who supplies and who benefits.",
+        src: "/images/bvida-shop.jpg",
+        alt: "Bvida shop page listing discounted medicines by category, each with its price and months to expiry",
+        caption: "The 2024 shop page I built, shown with sample products.",
       },
     ],
-    code: "https://github.com/maycodin/Bvida",
-    live: null,
+    links: [
+      { label: "Open the 2024 shop demo", url: "https://bvida-frontend.vercel.app/Shop" },
+      { label: "Bvida on MIT Solve", url: "https://solve.mit.edu/solutions/95713" },
+      { label: "2024 code on GitHub", url: "https://github.com/DevboyFaari/Bvida-frontend" },
+    ],
   },
   {
     slug: "bloodlines",
     name: "BloodLines",
     theme: "bloodlines",
-    years: "2026",
+    years: "2025 to 2026",
     summary:
       "A community network that connects patients who need blood with donors close by who can give it.",
     role: "Front-end development",
@@ -107,23 +125,26 @@ export const projects: Project[] = [
       { title: "Pulse Leaders", text: "Volunteers who organise drives and teach people about donating." },
     ],
     contribution: [
-      "Built the Bridger dashboard, where hospital staff post requests and see blood inventory.",
-      "Built the Pulse Leader dashboard for volunteers who coordinate donations.",
-      "Added sections of the public site, including testimonials and FAQs.",
+      "Set up the web app and built its landing page.",
+      "Built the first version of the hospital dashboard, covering blood requests, inventory and activity.",
+      "Built the volunteer leader dashboard, with donor search and analytics.",
+      "Wrote the backend integration requirements, then connected the team's sign-up, login, email verification and password reset to the live backend.",
     ],
     images: [
       {
         src: "/images/bloodlines-bridger.jpg",
         alt: "BloodLines Bridger dashboard with a button to post a blood request, fulfilment rate and monthly activity",
-        caption: "The Bridger dashboard, shown with demo data.",
+        caption: "The first version of the hospital dashboard, shown with demo data.",
       },
       {
         src: "/images/bloodlines-pulse.jpg",
         alt: "BloodLines Pulse Leader dashboard with request totals, fulfilment rate and activity",
-        caption: "The Pulse Leader dashboard, shown with demo data.",
+        caption: "The volunteer leader dashboard, shown with demo data.",
       },
     ],
-    code: "https://github.com/maycodin/Bloodlines-webapp",
-    live: null,
+    links: [
+      { label: "BloodLines Health Foundation", url: "https://bloodlinesfoundation.org" },
+      { label: "Web app code on GitHub", url: "https://github.com/maycodin/Bloodlines-webapp" },
+    ],
   },
 ];

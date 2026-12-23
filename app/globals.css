@@ -48,16 +48,27 @@ ul { list-style: none; margin: 0; padding: 0; }
 figcaption { margin-top: 14px; font-size: 15px; }
 
 .pharmacy { background: var(--earth); color: #fff; padding-block: clamp(56px, 8vw, 112px); }
-.pharmacy .needed { margin-top: 24px; }
-.photo { border-radius: 10px; }
-.photo-slot { aspect-ratio: 4/3; background: #97351e; border-radius: 10px; display: grid; place-items: center; padding: 20px; text-align: center; }
-.pharmacy .photo-slot .needed { margin: 0; }
+.pharmacy .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.pharmacy .button { margin-top: 28px; }
+.photo { border-radius: 10px; width: 100%; }
+.distance { margin-top: 28px; padding-top: 20px; border-top: 2px solid #ffffff80; }
+.distance p { margin: 0; }
+.distance p:first-child { font-size: 22px; }
+.distance strong { font: 700 clamp(36px, 4.4vw, 54px)/1.1 var(--display), sans-serif; }
+
+.about { padding-block: clamp(56px, 8vw, 112px); }
+.about .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.about p { font-size: 18px; }
 
 .prevention { background: var(--sun); padding-block: clamp(56px, 8vw, 112px); }
-.prevention .button, .prevention .wrap > .needed { margin-top: 24px; }
-.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: 40px; }
-.post-slot { aspect-ratio: 4/5; border-radius: 10px; background: #f3b93f; display: grid; place-items: center; padding: 12px; text-align: center; }
-.posts img { border-radius: 10px; width: 100%; }
+.prevention .button { margin-top: 28px; }
+.prevention .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.reel { display: block; overflow: hidden; border-radius: 14px; background: #1d2a5b; color: #fff; text-decoration: none; }
+.reel svg { display: block; width: 100%; }
+.reel span { display: grid; gap: 6px; padding: 8px 24px 24px; }
+.reel strong { font: 700 26px/1.15 var(--display), sans-serif; }
+.reel u { margin-top: 8px; font-weight: 600; text-underline-offset: .2em; }
+.reel:hover { background: #27377a; }
 
 .contact { background: var(--leaf); color: #fff; padding-block: clamp(56px, 8vw, 96px) 32px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; align-items: center; }
@@ -75,18 +86,18 @@ figcaption { margin-top: 14px; font-size: 15px; }
 .steps p { margin-top: 8px; }
 .did { margin-top: 16px; list-style: disc; padding-left: 20px; display: grid; gap: 10px; }
 .article img { border-radius: 10px; border: 1px solid #d5ddd8; }
+.look { margin-top: 10px; }
+.look a { display: inline-flex; align-items: center; min-height: 44px; }
 .next { font: 700 clamp(24px, 3vw, 34px) var(--display), sans-serif; margin: 0; }
 
 @media (max-width: 900px) {
-  .split, .bloodlines .split, .pair { grid-template-columns: minmax(0, 1fr); }
+  .split, .bloodlines .split, .pharmacy .split, .about .split, .prevention .split, .pair { grid-template-columns: minmax(0, 1fr); }
   .bloodlines .split figure { order: 0; }
   .steps { grid-template-columns: 1fr 1fr; }
   .landscape { margin-top: 0; }
 }
 @media (max-width: 560px) {
-  .nav nav { gap: 18px; width: 100%; font-size: 16px; }
+  .nav nav { justify-content: space-between; gap: 8px; width: 100%; font-size: 16px; }
   .steps { grid-template-columns: 1fr; }
-  .posts { grid-template-columns: 1fr; }
-  .post-slot { aspect-ratio: 16/9; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

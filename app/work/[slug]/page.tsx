@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer, Header, Needed } from "@/components/ui";
+import { Footer, Header } from "@/components/ui";
 import { projects } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,8 +52,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <div>
             <h2>Look closer</h2>
-            <p><a href={p.code}>View the code on GitHub</a></p>
-            <p>{p.live ? <a href={p.live}>Visit {p.name}</a> : <Needed>Live link to add</Needed>}</p>
+            <ul className="look">{p.links.map((l) => <li key={l.url}><a href={l.url}>{l.label}</a></li>)}</ul>
           </div>
         </section>
         {p.images.slice(1).map((i) => (
