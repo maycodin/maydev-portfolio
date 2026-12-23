@@ -29,6 +29,7 @@ export default function Home() {
             <div>
               <h2>{about.heading}</h2>
               {about.body.map((t) => <p key={t}>{t}</p>)}
+              <p className="education"><strong>{about.education.course}</strong><br />{about.education.place}</p>
             </div>
           </div>
         </section>
@@ -57,6 +58,8 @@ export default function Home() {
             <div>
               <h2>{pharmacy.heading}</h2>
               {pharmacy.body.map((t) => <p key={t}>{t}</p>)}
+              <h3>{pharmacy.workHeading}</h3>
+              <ul className="handled">{pharmacy.work.map((w) => <li key={w}>{w}</li>)}</ul>
               <div className="distance">
                 <p><strong>{pharmacy.figure.from}</strong> to <strong>{pharmacy.figure.to}</strong></p>
                 <p>{pharmacy.figure.text}</p>

@@ -9,22 +9,26 @@ export const draft = true;
 
 export const person = {
   name: "Abdulbaasit Mayokun",
-  headline: "I manage a rural pharmacy and build health technology.",
+  headline: "I helped build a rural pharmacy. Now I build health technology.",
   intro:
     "I work on software that gets affordable medicine and donated blood to the people who need them, and I make health content that helps people stay well in the first place.",
   github: "https://github.com/maycodin",
   instagram: "https://www.instagram.com/maygrammm" as string | null,
   linkedin: "https://www.linkedin.com/in/abdulbaasit-mayokun-812643233" as string | null,
-  email: null as string | null,
+  email: "mayokun777@gmail.com" as string | null,
 };
 
 export const about = {
   heading: "Where medicine and software meet",
   photo: { src: "/images/abdulbaasit-seated.jpg", alt: "Abdulbaasit Mayokun seated in a wood-panelled lecture hall" },
   body: [
-    "I am Abdulbaasit, from Nigeria. One side of my work is a pharmacy in a rural community. The other is software for the same kinds of problems the pharmacy sees.",
+    "I am Abdulbaasit, from Nigeria. I learned what health care needs on the ground, setting up a pharmacy in a rural community. Now I work on software for the same kinds of problems.",
     "I help build Bvida, which gets medicine to people before it expires, and BloodLines, which connects hospitals with blood donors. I am a front-end developer on both, working alongside their teams.",
   ],
+  education: {
+    course: "MPhil in Population Health Sciences",
+    place: "University of Cambridge, as a Commonwealth Scholar",
+  },
 };
 
 export const pharmacy = {
@@ -32,10 +36,17 @@ export const pharmacy = {
   url: "https://www.axiaspharmacy.com/",
   location: "Ayetoro, Ogun State, Nigeria",
   photo: { src: "/images/abdulbaasit-outdoors.jpg", alt: "Abdulbaasit Mayokun outdoors in a navy suit, holding a pair of glasses" },
-  heading: "The only pharmacy in its community",
+  heading: "Building a rural pharmacy from scratch",
   body: [
-    "I manage Axias Pharmacy, the single pharmacy serving a rural area. When it is the only one, being out of stock or out of date is not a small inconvenience for the people who depend on it.",
-    "Axias runs a hub and spoke telepharmacy network from Ayetoro. A main pharmacy supports smaller sites with remote consultations and delivery, so medicines and a pharmacist's advice reach places that had neither nearby.",
+    "I helped develop Axias Pharmacy from the very beginning. I was the person on the ground, turning a plan into a working pharmacy for a rural community.",
+    "Axias now runs a hub and spoke telepharmacy network from Ayetoro. A main pharmacy supports smaller sites with remote consultations and delivery.",
+  ],
+  workHeading: "What I handled",
+  work: [
+    "Recruiting and training staff",
+    "Medication handling",
+    "Designing community health programmes",
+    "Data collection and digital records",
   ],
   figure: { from: "40 km", to: "10 km", text: "The average journey to care, before and after, as reported by Axias." },
 };
